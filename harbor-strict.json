@@ -1,0 +1,262 @@
+{
+  "schema": "mendline.run/1",
+  "model": "Mendline / Schema-7 v1",
+  "source": {
+    "sha256": "13d08c9ff1424d83a921816148b4328c465bf7a287676c5c776e01cf80b9691b",
+    "bytes": 5964,
+    "rows": 120,
+    "delimiter": ";"
+  },
+  "code": {
+    "modelSha256": "3e2d5dfca7da9515b494e8c9b6a30936536688337ff454a8fd06d8d25a05c097",
+    "engineSha256": "86c4e28719e863dc1cd40171032b12ea048a57c8a266a65a90c4491189c3f2e4",
+    "cliSha256": "7c6da6359efd34925735a5d66a4dfc08253d0fcf379b3f32bfa57a60c62ff9e1"
+  },
+  "policy": {
+    "strict": true,
+    "retryTest": false,
+    "dateOrder": "auto",
+    "threshold": {
+      "score": 0.7,
+      "margin": 0.18
+    }
+  },
+  "plan": {
+    "order_id": {
+      "column": 1,
+      "name": "Order Ref",
+      "pinned": false,
+      "confidence": 0.9990365449915666,
+      "margin": 0.9729734849134193
+    },
+    "ordered_at": {
+      "column": 2,
+      "name": "Order Date",
+      "pinned": false,
+      "confidence": 0.9998960327624089,
+      "margin": 0.9710476832964323
+    },
+    "sku": {
+      "column": 3,
+      "name": "Item Code",
+      "pinned": false,
+      "confidence": 0.999670802388318,
+      "margin": 0.9787577629506412
+    },
+    "quantity": {
+      "column": 4,
+      "name": "Qty",
+      "pinned": false,
+      "confidence": 0.9999597187100148,
+      "margin": 0.9873413260158053
+    },
+    "unit_price": {
+      "column": 5,
+      "name": "Unit Price",
+      "pinned": false,
+      "confidence": 0.999807830780763,
+      "margin": 0.9843798614244479
+    },
+    "currency": {
+      "column": 6,
+      "name": "Currency",
+      "pinned": false,
+      "confidence": 0.9999427089640428,
+      "margin": 0.9849778694153812
+    }
+  },
+  "trace": [
+    {
+      "agent": "Intake",
+      "tool": "parse.csv",
+      "status": "ok",
+      "detail": "120 records · 7 columns · ; delimiter",
+      "ms": 6.86
+    },
+    {
+      "agent": "Mapper",
+      "tool": "model.infer",
+      "status": "ok",
+      "detail": "Scored 42 field–column pairs",
+      "ms": 11.837
+    },
+    {
+      "agent": "Mapper",
+      "tool": "plan.assign",
+      "status": "ok",
+      "detail": "Six unique sources · 0 pinned",
+      "ms": 3.737
+    },
+    {
+      "agent": "Repair",
+      "tool": "date.evidence",
+      "status": "ok",
+      "detail": "79 DMY · 0 MDY · 37 ambiguous · order DMY",
+      "ms": 0.643
+    },
+    {
+      "agent": "Repair",
+      "tool": "rows.normalize",
+      "status": "ok",
+      "detail": "117 records passed field checks",
+      "ms": 1.621
+    },
+    {
+      "agent": "Repair",
+      "tool": "keys.reconcile",
+      "status": "ok",
+      "detail": "113 ready · 5 held · 2 duplicates",
+      "ms": 0.504
+    },
+    {
+      "agent": "Verifier",
+      "tool": "release.verify",
+      "status": "ok",
+      "detail": "120 source records accounted for · 432 changes checked",
+      "ms": 2.48
+    }
+  ],
+  "dateEvidence": {
+    "DMY": 79,
+    "MDY": 0,
+    "ambiguous": 37,
+    "detected": "DMY",
+    "dateOrder": "DMY"
+  },
+  "status": "strict_hold",
+  "exitCode": 4,
+  "verified": true,
+  "counts": {
+    "input": 120,
+    "clean": 113,
+    "held": 5,
+    "duplicates": 2,
+    "edits": 432
+  },
+  "dateOrder": "DMY",
+  "acceptedSourceRecords": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    93,
+    94,
+    95,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121
+  ],
+  "files": {
+    "quarantine.csv": {
+      "bytes": 605,
+      "sha256": "18aabe4974ded42dd79e4e1c726b6dc393420d917cb46693f6a7537f7cbe424c"
+    },
+    "duplicates.csv": {
+      "bytes": 34,
+      "sha256": "01c7a80bfc507c70539e000dd815f5594d5d82dc6aa99e8a7e795ab5b973dcfc"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+PO number;Order Date;Item No;Qty;Unit Cost;Currency Code;Memo
+PO-3101;18/12/2026;ST-18;003;€ 19,95;eur;Wrapped
+PO-3102;01/12/2026;ST-29;2;120,50;EUR;Fragile
+PO-3103;22/12/2026;ST-51;4;€ 1.299,99;EUR;Prepaid
+PO-3103;22/12/2026;ST-51;4;€ 1.299,99;EUR;Prepaid
+PO-3104;28/12/2026;ST-64;0;4,20;EUR;Check quantity
+PO-3105;29/12/2026;ST-87;5;9;EUR;Bulk
