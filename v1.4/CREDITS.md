@@ -8,7 +8,7 @@ I asked for a demonstration that reviewers could run themselves. The [seven-case
 
 ## How I used AI
 
-I used OpenAI Codex to explore design ideas, including a concept it proposed for the original prototype. I used Codex to generate the application code, model-training pipeline, tests, documentation, demo materials and submission draft. I also used it to generate synthetic orders and rerun regression tests after changes.
+I used OpenAI Codex to explore design ideas and automate repetitive work, including generating synthetic orders and rerunning regression tests after changes. For the December 2026 build, I set development priorities and used Codex to generate the application code, model-training pipeline, tests, documentation, demo materials and submission draft.
 
 Mendline runs locally. Its classifier scores columns, its planner compares possible mappings, and its verifier checks orders before export. It makes no calls to Codex or external inference services.
 

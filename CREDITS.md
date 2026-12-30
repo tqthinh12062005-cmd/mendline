@@ -8,7 +8,7 @@ I am Mendline’s sole entrant in the [Zyrelyx Global AI Hackathon](https://devp
 
 ## How I used AI
 
-I used OpenAI Codex to explore design ideas, including a concept it proposed for the original prototype. I used Codex to generate the application code, model-training pipeline, synthetic orders, tests, documentation, walkthrough and submission draft.
+I used OpenAI Codex to explore design ideas for the prototype. I set development priorities and used Codex to generate the application code, model-training pipeline, synthetic orders, tests, documentation, walkthrough and submission draft.
 
 ## Components and tools
 
