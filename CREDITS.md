@@ -1,6 +1,16 @@
-# Build and component disclosure
+# Mendline credits · Original prototype
 
-This prototype was generated during December 2026 using OpenAI Codex agents for the concept, software, model training pipeline, synthetic fixtures, tests, documentation, walkthrough and submission draft. This disclosure makes no claim that a particular entrant personally wrote, reviewed or tested the work. Entrants must describe their own contributions accurately.
+The files at the repository root document the first December 2026 prototype. See the [v1.4 credits](v1.4/CREDITS.md) for the current entry, including the unit checks and historical data sources.
+
+## My role
+
+I am Mendline’s sole entrant in the [Zyrelyx Global AI Hackathon](https://devpost.com/software/mendline-z6igv4). I shaped the product direction, set development priorities and coordinated the build, deployment and demo. I focused on a question facing order teams. When two columns both look like unit prices, what evidence is enough to approve an import?
+
+## How I used AI
+
+I used OpenAI Codex to explore design ideas, including a concept it proposed for the original prototype. I used Codex to generate the application code, model-training pipeline, synthetic orders, tests, documentation, walkthrough and submission draft.
+
+## Components and tools
 
 - **Runtime** uses original JavaScript, HTML, CSS and SVG with built-in browser APIs including Web Workers, File, Blob and TextDecoder. Batch processing and training use Node.js built-ins. No external inference or pretrained model is bundled.
 - **Data and model** use original synthetic order lines and generated column examples. Model features and weights are in the repository. Sample supplier names, exceptions and the choice of price column are illustrative. No vendor endorsement is implied.
