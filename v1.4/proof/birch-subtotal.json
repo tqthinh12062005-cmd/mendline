@@ -1,0 +1,197 @@
+{
+  "schema": "mendline.run/1",
+  "model": "Mendline / Schema-7 v1",
+  "source": {
+    "sha256": "7ea113dcf2bef1911c1409b257a5eee2eda836ffc1586344a261a9c0d0819396",
+    "bytes": 509,
+    "rows": 10,
+    "delimiter": ","
+  },
+  "code": {
+    "modelSha256": "cfd24323aa4d8af8f2791c4cc8bb31a5fa72a654b69c2141a5703ae202740bf9",
+    "engineSha256": "d84cd3092d58c4eb47d3f33347e18b7bffda98850901f37a0ff493d29c867be5",
+    "cliSha256": "b5d778b026de10b11be8b102111c134b766cd0cef43c8ea371782bc20f0b5bdd"
+  },
+  "policy": {
+    "strict": true,
+    "retryTest": false,
+    "dateOrder": "hold",
+    "threshold": {
+      "score": 0.7,
+      "margin": 0.18
+    }
+  },
+  "plan": {
+    "order_id": {
+      "column": 1,
+      "name": "Order ID",
+      "pinned": false,
+      "confidence": 0.9990592998265114,
+      "margin": 0.9990524506235383
+    },
+    "ordered_at": {
+      "column": 2,
+      "name": "Order date",
+      "pinned": false,
+      "confidence": 0.9999157142742168,
+      "margin": 0.9998120740081733
+    },
+    "sku": {
+      "column": 3,
+      "name": "SKU",
+      "pinned": false,
+      "confidence": 0.9999965783761111,
+      "margin": 0.9998112380216408
+    },
+    "quantity": {
+      "column": 4,
+      "name": "Quantity",
+      "pinned": false,
+      "confidence": 0.9999822328005692,
+      "margin": 0.9978861422405583
+    },
+    "unit_price": {
+      "column": 5,
+      "name": "Unit price",
+      "pinned": false,
+      "confidence": 0.999639228077844,
+      "margin": null
+    },
+    "currency": {
+      "column": 7,
+      "name": "Currency",
+      "pinned": false,
+      "confidence": 0.9999427089640428,
+      "margin": 0.9997079029358877
+    }
+  },
+  "trace": [
+    {
+      "agent": "Intake",
+      "tool": "parse.csv",
+      "status": "ok",
+      "detail": "10 records · 7 columns · , delimiter",
+      "ms": 0.591
+    },
+    {
+      "agent": "Mapper",
+      "tool": "model.infer",
+      "status": "ok",
+      "detail": "Scored 42 field–column pairs",
+      "ms": 11.697
+    },
+    {
+      "agent": "Mapper",
+      "tool": "plan.assign",
+      "status": "blocked",
+      "detail": "unit_price has competing source columns.",
+      "ms": 3.876
+    },
+    {
+      "agent": "Reconciler",
+      "tool": "price.compare",
+      "status": "ok",
+      "detail": "USD 773.50 vs 975.00 · same 10 lines",
+      "ms": 27.013
+    },
+    {
+      "agent": "Reconciler",
+      "tool": "subtotal.match",
+      "status": "ok",
+      "detail": "Only column 5 matches the supplied subtotal.",
+      "ms": 0.663
+    },
+    {
+      "agent": "Mapper",
+      "tool": "plan.recheck",
+      "status": "ok",
+      "detail": "Rechecked the other five assignments.",
+      "ms": 9.882
+    },
+    {
+      "agent": "Repair",
+      "tool": "date.evidence",
+      "status": "ok",
+      "detail": "0 DMY · 0 MDY · 0 ambiguous · 0 anchors excluded · order hold",
+      "ms": 0.708
+    },
+    {
+      "agent": "Repair",
+      "tool": "rows.normalize",
+      "status": "ok",
+      "detail": "10 records passed field checks",
+      "ms": 0.198
+    },
+    {
+      "agent": "Repair",
+      "tool": "keys.reconcile",
+      "status": "ok",
+      "detail": "10 ready · 0 held · 0 duplicates",
+      "ms": 0.087
+    },
+    {
+      "agent": "Verifier",
+      "tool": "release.verify",
+      "status": "ok",
+      "detail": "10 source records accounted for · 0 changes checked",
+      "ms": 23.04
+    }
+  ],
+  "comparison": {
+    "available": true,
+    "currency": "USD",
+    "candidates": [
+      {
+        "column": 4,
+        "score": 0.999639228077844,
+        "total": "773.50"
+      },
+      {
+        "column": 5,
+        "score": 0.992794638370991,
+        "total": "975.00"
+      }
+    ],
+    "difference": "201.50",
+    "lines": 10,
+    "selected": 4,
+    "controlTotal": "USD 773.50"
+  },
+  "dateEvidence": {
+    "DMY": 0,
+    "MDY": 0,
+    "ambiguous": 0,
+    "excludedAnchors": 0,
+    "detected": "unknown",
+    "dateOrder": "hold"
+  },
+  "status": "ready",
+  "exitCode": 0,
+  "verified": true,
+  "counts": {
+    "input": 10,
+    "clean": 10,
+    "held": 0,
+    "duplicates": 0,
+    "edits": 0
+  },
+  "dateOrder": "hold",
+  "acceptedSourceRecords": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "files": {
+    "clean.csv": {
+      "bytes": 446,
+      "sha256": "dcda1f0f3295601eed5a198e15a3376e9b040550c5064e4f5602e09fadc1e321"
+    }
+  }
+}

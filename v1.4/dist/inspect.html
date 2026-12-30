@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspect Mendline · A worked order import</title>
+<meta name="description" content="Run a one-cent failure test, inspect model and planner decisions, and reproduce the benchmark locally.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css">
+<style>
+main{width:min(940px,92%);margin:auto}header .wrap{margin:auto;max-width:940px;height:74px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;color:var(--ink);align-items:center;font-weight:700}
+.hero{padding:44px 0 30px}.hero p{font-size:1.13rem;max-width:730px}.hero h1{font-size:clamp(2rem,4.8vw,3.4rem);margin-bottom:16px;max-width:770px;line-height:1.1}
+.actions{display:flex;flex-wrap:wrap;margin-top:24px}.actions .outline{color:var(--ink)}
+section{margin-bottom:24px}h2{font-size:1.42rem;margin-bottom:14px}h3{margin-bottom:7px}
+.panel{padding:clamp(18px,3vw,32px)}.panel p+p{margin-top:12px}li{line-height:1.6;margin-bottom:10px}ol{padding-left:22px}
+.shade{background:#191833;color:#fff;border-radius:16px;padding:clamp(22px,4vw,38px)}.shade .pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}.pair p{color:#e4deff}
+.amounts{font-weight:bold;font-size:clamp(1.7rem,3.5vw,2.35rem);letter-spacing:-.035em;margin:8px 0 5px}.pair b{color:#c5baff}.pair .other b{color:#ffce99}
+.shade .bar{background:#393656;width:100%;height:8px;border-radius:9px;margin:16px 0 24px}.bar i{height:100%;background:#b4a5ff;display:block;border-radius:9px}
+.other .bar i{background:#ffbf86}.shade>p{color:#fff;line-height:1.6}.shade a{color:#d5c8ff;text-decoration:underline}
+.scroll{margin:19px 0}.scroll td,.scroll th{font-size:.9rem;padding-left:10px;padding-right:16px}.smallprint{font-size:.89rem}
+pre{line-height:1.65;background:#f5f5fb;padding:16px;border-radius:12px;margin:16px 0}
+article{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0}#video,#proof{scroll-margin-top:18px}.sums13{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));margin:18px 0}.sums13 label{display:grid;align-content:space-between;gap:9px;font-size:.93rem;font-weight:700}.sums13 input{width:100%;border:1px solid #bdbbd3;border-radius:9px;padding:10px}.stat13{color:#3f31a8;font-weight:700;background:#f3f1ff;padding:14px;border-radius:10px}.panel pre{white-space:pre-wrap;overflow-wrap:anywhere}video{width:100%;background:#151634;display:block;border-radius:12px}
+figcaption{font-size:.89rem;color:var(--muted);margin-top:12px;line-height:1.6}
+@media(max-width:640px){.shade .pair,article{grid-template-columns:1fr;gap:0}header .wrap{width:92%}.actions a.button{flex:1}h1{letter-spacing:-.04em}}
+#replay{scroll-margin-top:24px}#replay .actions{margin:16px 0 0}
+#replayStatus{font-weight:700;margin-top:12px;color:var(--ink);font-size:.94rem}
+#replayStatus:empty{display:none}#saveReplay[hidden]{display:none}
+#replayOutput details{border-bottom:1px solid var(--line)}
+#replayOutput summary{display:grid;grid-template-columns:18px 1fr 1.65fr 2fr;gap:10px;align-items:center;cursor:pointer;padding:14px 0;font-size:.93rem;line-height:1.5}
+#replayOutput summary:before{content:'+';font-weight:700;color:var(--violet);font-size:1.12rem}
+#replayOutput details[open] summary:before{content:'−'}
+#replayOutput summary span:first-child{font-variant-numeric:tabular-nums;font-weight:700}
+#replayOutput summary span:last-child{color:var(--green);font-weight:700}
+#replayOutput summary:hover{background:var(--tint)}
+#replayOutput pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:0;font-size:.88rem}
+@media(max-width:720px){#replayOutput summary{grid-template-columns:14px 1fr;gap:4px 8px}#replayOutput summary span{grid-column:2}#replayOutput summary:before{grid-row:1}}
+</style>
+<script defer src="samples.js"></script><script defer src="mapper.js"></script><script defer src="engine.js"></script><script defer src="runner.js"></script><script defer src="pilot.js"></script><script defer src="replay.js"></script>
+<script defer src="proof.js"></script><script defer src="history14.js"></script></head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html"><img alt="" src="mark.svg" width="34" height="34">Mendline</a><a href="https://mendline-orders.pairedravioli32.chatgpt.site/Mendline-v1.4-Source.zip" download>Source v1.4</a></div></header>
+<main>
+<div class="hero">
+<h1>Two price columns.<br>One $201.50 difference.</h1>
+<p>Both look right to the model. Mendline checks what each price would mean for the entire order before letting a supplier file through.</p>
+<div class="actions"><a class="button primary" href="release.html">Test two offsetting errors</a><a class="button outline" href="operations.html#batch">Check multiple files</a><a class="button outline" href="#history14">Replay historical sales</a><a class="button outline" href="#replay">Run 7 checks</a><a class="button outline" href="index.html#prices">Try it manually</a><a class="button outline" href="#video">Watch the walkthrough</a><a class="button outline" href="index.html#benchmark">Run 100 test feeds</a></div>
+</div>
+<section class="shade">
+<div class="pair">
+<div><b>Column 5 · Model score 0.9996</b><div class="amounts">USD 773.50</div><p>65 units at 11.90 each</p><div class="bar"><i style="width:79.33%"></i></div></div>
+<div class="other"><b>Column 6 · Model score 0.9928</b><div class="amounts">USD 975.00</div><p>65 units at 15.00 each</p><div class="bar"><i></i></div></div>
+</div>
+<p>In the <a href="index.html#prices">ten-line synthetic case</a>, enter <b>773.51</b> and click <b>Verify subtotal</b>. The export stays blocked. Now enter the sample supplier’s figure of <b>773.50</b>. Column 5 matches. Open <b>Inspect trace</b> to see the second planning pass.</p>
+</section>
+<section class="panel" id="replay">
+<h2>Seven decisions you can inspect</h2>
+<p>Start with a one-cent mismatch, both possible totals and a model retry. Then add a warehouse column, test a hidden date switch and catch an incorrect price using a separate set of approved orders. All seven cases run locally on synthetic data.</p>
+<div class="actions"><button class="primary" id="runReplay" type="button">Run 7 checks</button><button id="saveReplay" class="outline" type="button" hidden>Download evidence</button><a href="index.html#prices" class="button outline">Open the order</a></div>
+<p id="replayStatus" role="status"></p><div id="replayOutput"></div>
+</section>
+<section class="panel">
+<h2>How the agent makes a decision</h2>
+<ol>
+<li><b>Infer the schema.</b> A seven-class logistic model trained on 6,730 synthetic columns scores header similarity and value patterns. The first 128 records supply the value sample.</li>
+<li><b>Challenge the plan.</b> A dynamic program assigns six distinct sources. It removes each proposed match in turn and searches again. A field score below 0.70 or an alternative plan less than 0.18 behind blocks automatic release.</li>
+<li><b>Test both prices.</b> The subtotal path requires 7–64 columns with five settled fields, two credible price candidates and only recognized nonfinancial metadata. Both must validate on every line in a single currency. A unique match to an independently supplied subtotal triggers replanning. No partial batches, inferred ambiguous dates or duplicate keys qualify.</li>
+<li><b>Check the release.</b> A verifier recomputes the projections in integer hundredths, checks values against the source and accounts for each record. The control is never saved as a supplier policy.</li>
+</ol>
+<p>Try the <a href="index.html#cents">cents example</a> to see an explicit unit override a strong score. Or load <a href="index.html">Harbor</a> and inject one failed model call with <b>Test retry</b>. The same 120 records yield 113 ready, five held and two duplicates.</p>
+</section>
+<section id="video" class="panel">
+<h2>Technical walkthrough</h2>
+<figure><video src="https://mendline-orders.pairedravioli32.chatgpt.site/Mendline-v1.4-Demo.mp4" preload="none" controls playsinline aria-label="Mendline walkthrough, with English captions"><track label="English" kind="captions" srclang="en" src="Mendline-English.vtt"></video>
+<figcaption>At 0:00 two incorrect lines add up to the right total. The narrated workflow starts at 0:28. At 1:44, follow the new unit and multi-file checks. <a href="https://mendline-orders.pairedravioli32.chatgpt.site/Mendline-v1.4-Demo.mp4" download>MP4</a> · <a href="Mendline-English.srt" download>English captions</a></figcaption></figure>
+</section>
+<section class="panel" id="history14">
+<h2>What happens on historical sales?</h2>
+<p>Replay 105 adapted rows from two public datasets locally. In one Iowa sale, 24 × $3.31 gives $79.44. The second candidate gives $119.04. Compare both to the published line amount, then switch their positions and check again.</p>
+<div class="actions"><button class="primary" id="historicRun">Run historical checks</button><a class="button outline" href="external.json">View recorded results</a></div>
+<p id="historicStatus" role="status">The replay uses the real planner. The examples are small, selected samples.</p>
+<div class="scroll" id="historicResults" hidden><table><thead><tr><th>Invoice / line</th><th>Cost × qty</th><th>Retail × qty</th><th>Published USD</th><th>Decision</th></tr></thead><tbody id="historicBody"></tbody></table></div>
+<p><strong>Scope.</strong> The UK check tests six-field preservation. The Iowa check tests two price candidates against the published amount for one line. A hold means neither fits. Only the supplier can explain why. No independent customer approvals or savings are implied.</p>
+<p class="smallprint">Adapted from D. Chen (2012), <a href="https://doi.org/10.24432/C5CG6D">UCI Online Retail II</a> and Iowa Department of Revenue, <a href="https://data.iowa.gov/catalog/dataset/1249">Iowa Liquor Sales</a> (2012–15 and 2017), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We removed identifying fields, standardized dates and prices, reordered columns, supplied currencies and relabeled price candidates. See docs/EXTERNAL.md for all snapshot sources. Neither source trained the model.</p>
+</section>
+<section class="panel" id="proof">
+<h2>Can a bigger dictionary do the same job?</h2>
+<p>On the original test, yes. So we gave two comparison methods the extra aliases and tried 24 different synthetic layouts. A separate Codex agent fixed the challenge before looking at the model or its alias lists. It knew about the original suite. The model did not change.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Correct rows</th><th>Complete files</th><th>Unsafe files held</th></tr></thead><tbody>
+<tr><td>Expanded dictionary</td><td>36 / 240</td><td>3 / 20</td><td>4 / 4</td></tr>
+<tr><td>Fuzzy matching</td><td>108 / 240</td><td>9 / 20</td><td>4 / 4</td></tr>
+<tr><td><b>Mendline</b></td><td><b>168 / 240</b></td><td>14 / 20</td><td>4 / 4</td></tr>
+</tbody></table></div>
+<p>Five additional layouts account for the gain over approximate matching. The model missed six usable files. No wrong releases were observed in this suite. Results on a new supplier may differ. <a href="challenge.json">Inspect all 24 results</a>.</p>
+</section>
+<section class="panel">
+<h2>Replay five historical invoices</h2>
+<p>Run 26 public UK retail lines through the same engine. The check compares all six fields per line and five invoice sums. No synthetic columns are added beyond a currency code derived from the data dictionary.</p>
+<div class="actions"><button class="primary" type="button" id="retail13">Run 26 lines</button><a class="button outline" download href="retail-26.csv">Source CSV</a></div>
+<p role="status" id="retailResult" style="margin:16px 0;font-weight:700;color:var(--ink)"></p>
+<p class="smallprint">Adapted from D. Chen (2015), <a href="https://doi.org/10.24432/C5BW33">Online Retail, UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Invoices 536365–536369. We removed customer, location and description fields, reordered columns, normalized dates and prices and added GBP. This is a schema check on a small historical extract. Totals come from those rows. It is not an independent price approval or a customer trial.</p>
+</section>
+<section class="panel">
+<h2>How much work could a pilot save?</h2>
+<p>An operations lead can compare review time on the same batches before ERP staging. Include exceptions, approvals and corrections in both timings. Enter your own assumptions below. No inputs are saved.</p>
+<div class="sums13">
+<label>Files per month<input type="number" min="1" max="10000000" step="1" id="volume13" placeholder="Files"></label>
+<label>Manual min / file<input type="number" min="0" max="1440" step="any" id="before13" placeholder="Minutes"></label>
+<label>With tool, min / file<input type="number" min="0" max="1440" step="any" id="after13" placeholder="Minutes"></label>
+<label>Cost per hour, USD<input type="number" min="0" max="100000" step="any" id="rate13" placeholder="USD"></label>
+</div>
+<p class="stat13" id="impact13" role="status">Enter four values for an estimate before licensing, training and integration costs.</p>
+<p>Time saved = files × (manual minutes − assisted minutes) ÷ 60. Before investing, check every proposed release against approved lines. Stop on the first wrong release, even if the estimate is positive.</p>
+</section>
+<section class="panel">
+<h2>Do parallel checks change the result?</h2>
+<p>12 independent files, 30,000 synthetic lines, one Linux host. Median preflight time was 1,484 ms for one worker and 744 ms for two. Startup, input and verification are included. All ten runs agreed. This test excludes export and ERP writes. It measures a local workload, not sustained service capacity. <a href="parallel.json">Read the run log</a>.</p>
+</section>
+<section class="panel">
+<h2>The original 100 feeds</h2>
+<p>All three methods use the same downstream checks, including the default hold on ambiguous dates. Ten layouts crossed with ten scenarios produce 1,200 source lines. The dictionary has access to the model’s own list of aliases. All 58 additional rows over the dictionary come from one layout. Adding those headings to that dictionary closes this gap.</p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Correct eligible rows</th><th>Complete positive feeds</th><th>Correct stops</th></tr></thead>
+<tbody>
+<tr><td>Exact names</td><td>174 / 690</td><td>18 / 70</td><td>30 / 30</td></tr>
+<tr><td>Alias dictionary</td><td>522 / 690</td><td>54 / 70</td><td>30 / 30</td></tr>
+<tr><td><b>Mendline</b></td><td><b>580 / 690</b></td><td>60 / 70</td><td>30 / 30</td></tr>
+</tbody></table></div>
+<p><b>Why hold dates?</b> Allowing date inference in this benchmark raised recovery from 580 to 690 rows. In a separate experiment, one line per file silently changes date convention. The automatic policy misreads 10 of 120 dates. The default policy isolates all ten ambiguous rows, but also holds 110 valid rows in a consistent control. Try the <a href="index.html#mixed">mixed-date example</a> or <a href="index.html#wide">warehouse file</a>.</p>
+<p>These are synthetic comparisons. There are no measured customer savings. <a href="index.html#benchmark">Run the evaluation locally</a> to inspect individual scenarios.</p>
+</section>
+<article><section class="panel"><h2>Deployment</h2>
+<p>Input stays in the tab. A disposable worker has a 15-second watchdog, one transient inference retry and no external model dependency. A new run cancels the previous worker. Offline mode runs on the main thread.</p>
+<p>The limits are 5 MiB, 25,000 rows and 64 columns. Parallelize independent feeds. Keep each feed together to detect duplicate keys. The CLI can withhold the entire clean file when one row fails.</p>
+</section><section class="panel"><h2>Buyer and pilot</h2>
+<p>An order operations lead can run this before ERP staging. The last replay compares proposed orders with an independent synthetic reference. A structurally valid USD 9.60 price conflicts with the approved USD 6.90 and stops the trial. The offline CLI reports counts only. <a href="operations.html#pilot">Run a private, read-only pilot</a> to compare your own files and log measured minutes. No customer pilot is claimed.</p>
+<p>Managed supplier rules and ERP adapters are potential paid services. The prototype performs no ERP writes. An incorrect supplier subtotal or a silent semantic change can still cause errors.</p>
+</section></article>
+<section class="panel"><h2>Reproduce the build</h2>
+<p>Extract the <a href="https://mendline-orders.pairedravioli32.chatgpt.site/Mendline-v1.4-Source.zip" download>full v1.4 source and evidence</a>. Open <b>dist/release.html</b> offline, or run these commands with Node.js 24 in a POSIX shell. No dependencies or credentials are required.</p>
+<p>Run a shadow comparison with the supplied reference. Expect <b>stop</b> and exit code 3 for the deliberately wrong price. No orders are written.</p>
+<pre>node cli/pilot.cjs samples/pilot-input.csv samples/pilot-approved.csv</pre>
+<p>Verify the export, reproduce the benchmark and run the regression suite.</p>
+<pre>node judge-run.cjs
+node benchmark/external.cjs
+node --test tests/*.cjs cli/*.test.cjs policies/*.test.cjs mapper/*.test.cjs
+node benchmark/run.cjs --details
+node benchmark/latency.cjs .
+node cli/mendline.cjs samples/birch_prices.csv --subtotal "USD 773.50" --strict --out confirmed</pre>
+<p class="smallprint">The archive includes the model trainer, fixtures, automated tests, measured timings and full credits. OpenAI Codex generated the software, synthetic examples, tests, documentation and demo materials. The historical data source and changes are credited above. The voiceover uses OpenAI Sound. The original <a href="https://github.com/tqthinh12062005-cmd/mendline/releases/tag/v1.0.0">GitHub release</a> and <a href="https://youtu.be/UoWja2XZfSM">YouTube walkthrough</a> describe v1.0. Use the hosted ZIP for v1.4.</p>
+</section>
+</main>
+</body></html>

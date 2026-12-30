@@ -1,0 +1,4 @@
+order_id,ordered_at,sku,quantity,unit_price,currency
+MX-1,13/07/2026,A-11,1,12.00,USD
+MX-2,07/03/2026,A-12,2,10.00,USD
+MX-3,2026-07-05,A-13,1,16.00,USD

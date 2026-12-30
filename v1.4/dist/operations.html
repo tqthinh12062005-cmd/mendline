@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mendline · Check multiple files</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="release.css">
+<script defer src="mapper.js"></script><script defer src="engine.js"></script><script defer src="pilot.js"></script>
+<script defer src="reconcile.js"></script><script defer src="operations.js"></script><script defer src="ops-view.js"></script></head>
+<body><header><div class="wrap head13"><a href="release.html" class="brand"><img src="mark.svg" alt="" width="35" height="35">Mendline</a>
+<div><a href="release.html">Line approval</a><a href="index.html">Workspace</a><a href="inspect.html#proof">Evidence</a></div>
+<a class="button outline" id="other" href="#pilot">Run a pilot</a></div></header>
+<main class="wrap"><div class="intro"><span class="eyebrow" id="context"></span><h1 id="headline"></h1><p id="intro"></p></div>
+<div class="choices" id="cases" role="group" aria-label="Scenarios"></div>
+<form id="files" hidden><div class="upload-grid"><label><span id="label">Supplier files</span><input id="sources" type="file" accept=".csv,text/csv" required multiple></label>
+<label id="reference" hidden>Approved orders<input id="approval" type="file" accept=".csv,text/csv"></label><button class="primary" id="run">Check files</button></div>
+<p id="contract"></p></form>
+<section class="summary13" aria-label="Results"><div><span id="keyA"></span><strong id="a">—</strong><p id="aDesc"></p></div>
+<div><span id="keyB"></span><strong id="b">—</strong><p id="bDesc"></p></div>
+<div><span>Decision</span><strong id="decision">Waiting</strong><p id="meaning"></p></div></section>
+<section class="panel box13"><div class="result-head"><h2 id="reason">Reading files</h2><span id="dataType"></span></div>
+<p id="details13" role="status" aria-live="polite"></p>
+<div id="differences13" hidden><table><thead><tr><th>Order</th><th>SKU</th><th>Files</th><th>Finding</th><th>First</th><th>Next</th></tr></thead><tbody id="rows13"></tbody></table></div>
+<div class="end13"><button class="primary" id="try">Try distinct orders</button><button class="outline" id="export" disabled>Export merged CSV</button>
+<button class="link" id="counts" disabled>Save counts</button></div></section>
+<form id="timer" class="panel box13" hidden><h2>Compare a real workflow</h2>
+<p>Use a non-sensitive batch you have permission to test. Measure the same work with and without Mendline, including setup, corrections and reviews. The report contains counts and operator-entered times only. Stop on any incorrect proposal.</p>
+<div class="trialFields"><label>Manual minutes<input type="number" required id="manual" min=".01" max="1440" step=".01"></label>
+<label>Assisted minutes<input type="number" required id="assisted" min=".01" max="1440" step=".01"></label>
+<button class="primary" id="saveTrial">Save pilot record</button></div><p role="status" id="timerStatus"></p></form>
+<details class="method13" open><summary>Scope and limits</summary><p id="limit"></p><p>All work runs on this device. No ERP updates, account or external model. An approval should come from a separate, trusted source. A matching number alone cannot establish the correct unit.</p></details>
+<footer><span>Mendline · v1.4</span><a href="release.html">Line approval</a><a href="#batch">Multiple files</a><a href="#pilot">Pilot</a><a href="inspect.html#video">Video</a></footer>
+</main></body></html>

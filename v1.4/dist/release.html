@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mendline · Release check</title>
+<meta name="description" content="Match the subtotal and compare every line against a separate approval before releasing a supplier CSV.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="release.css">
+<script defer src="mapper.js"></script><script defer src="engine.js"></script><script defer src="guard.js"></script><script defer src="release.js"></script>
+</head>
+<body>
+<header><div class="wrap head13">
+<a class="brand" href="index.html"><img src="mark.svg" alt="" width="35" height="35">Mendline</a>
+<div><a href="operations.html#batch">Multiple files</a><a href="operations.html#pilot">Pilot</a><a href="index.html#prices">Workspace</a><a href="inspect.html#video">Watch demo</a><a href="inspect.html#proof">Evidence</a></div>
+<a class="button outline" href="https://mendline-orders.pairedravioli32.chatgpt.site/Mendline-v1.4-Source.zip" download>Source v1.4</a>
+</div></header>
+<main class="wrap">
+<div class="intro"><span class="eyebrow">Mendline 1.4 &nbsp; / &nbsp; Order approval</span>
+<h1>Can you trust a perfect total?</h1>
+<p>One price is too high. Another is too low. The order still totals $773.50. See which lines disagree with the approved order before exporting the CSV.</p></div>
+<div class="choices" aria-label="Choose a scenario" role="group">
+<button data-mode="tampered" aria-pressed="true">Offsetting errors</button><button data-mode="scale" aria-pressed="false">Price per 100</button><button data-mode="cartons" aria-pressed="false">Cartons</button><button data-mode="clean" aria-pressed="false">Corrected order</button><button data-mode="custom" aria-pressed="false">Your files</button>
+</div>
+<form id="files" hidden>
+<div class="upload-grid">
+<label>Supplier CSV<input type="file" required id="supplier" accept=".csv,text/csv"></label>
+<label>Approved CSV<input type="file" required id="approval" accept=".csv,text/csv"></label>
+<label>Trusted subtotal<input id="total" type="text" maxlength="32" required autocomplete="off" placeholder="USD 773.50"></label>
+<button type="submit" class="primary">Check both files</button>
+</div>
+<p>Provide quantity in items and price per item. Convert pack or lot prices only after checking the source. Use two candidate price columns, one currency and an independent pre-tax subtotal. Each file stays on your device. Up to 5 MiB and 25,000 rows per file.</p>
+<p>Approved header, in order &nbsp; <code>order_id,ordered_at,sku,quantity,unit_price,currency</code>. Use ISO dates, integer quantities and two decimal places. <button type="button" class="link" id="template">Download example</button></p>
+</form>
+<section class="summary13" aria-label="Check results">
+<div><span>Supplier subtotal</span><strong id="subtotal13">—</strong><p id="plan13"></p></div>
+<div><span>Matching lines</span><strong id="count13">—</strong><p id="compare13"></p></div>
+<div><span>Export decision</span><strong id="decision13">Checking</strong><p id="release13"></p></div>
+</section>
+<section class="panel box13">
+<div class="result-head"><h2 id="reason13">Comparing orders</h2><span id="dataset13">Synthetic sample</span></div>
+<p id="details13" role="status" aria-live="polite"></p>
+<div id="unit14" class="unit14" hidden><span>Source header</span><strong id="label14"></strong><span>Expected</span><strong id="expected14"></strong></div><div id="differences13" hidden><table><thead><tr><th>Order</th><th>SKU</th><th>Field</th><th>Supplier</th><th>Approved</th><th>Line delta</th></tr></thead><tbody id="rows13"></tbody></table></div>
+<div class="end13"><button class="primary" type="button" id="next13">Try corrected order</button><button class="outline" type="button" id="save13" disabled>Export verified CSV</button><button class="link" id="evidence13" disabled>Save summary</button></div>
+</section>
+<div class="paths14"><a href="operations.html#batch"><b>Two files disagree</b><span>Find the same order with quantities 3 and 8.</span></a><a href="inspect.html#history14"><b>Try public sales data</b><span>Replay nine US transactions and 96 UK lines.</span></a><a href="operations.html#pilot"><b>Measure an import</b><span>Compare a proposed file to approved lines without writing orders.</span></a></div>
+<details class="method13"><summary>How the decision works</summary>
+<p>Schema-7 scores the headers and values. The planner compares both assignments against a trusted subtotal, then runs the verifier again. The reference never guides the model. Once there is a unique price column, the release check compares each order ID and SKU with the approved date, quantity, price and currency. A missing, unexpected, duplicate or changed line stops this entire export.</p>
+<p>Use an independently approved reference. The same mistake in both sources can pass. Recognized lot prices, carton counts or conflicting units hold the entire feed. Column selection cannot waive these holds. Bare or misleading labels can still hide errors. The Workspace checks structure and totals separately. Only this page and the guard CLI enforce line approval. No ERP writes.</p>
+<div class="end13"><button class="outline" id="input13">Sample with errors</button><button class="outline" id="clean13">Corrected sample</button><button class="outline" id="ref13">Approved sample</button></div>
+</details>
+<footer><span>Mendline · v1.4</span><a href="inspect.html#replay">Run 7 more checks</a><a href="inspect.html#proof">Study results</a><a href="index.html#benchmark">Benchmark</a></footer>
+<noscript>Enable JavaScript to run these local checks.</noscript>
+</main></body></html>

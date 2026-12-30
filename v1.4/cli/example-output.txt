@@ -1,0 +1,15 @@
+Mendline    6 records · SHA-256 75be64ba47841a1d…
+Model       Mendline / Schema-7 v1 · retry test enabled
+
+  OK      Intake         parse.csv                    2.19 ms
+  RETRY   Mapper         model.infer                  0.12 ms
+  OK      Mapper         model.infer                 23.99 ms
+  OK      Mapper         plan.assign                  4.69 ms
+  OK      Repair         date.evidence                7.83 ms
+  OK      Repair         rows.normalize               0.27 ms
+  OK      Repair         keys.reconcile               2.58 ms
+  OK      Verifier       release.verify               1.90 ms
+
+Verified    6 in = 4 clean + 1 held + 1 duplicate
+Repairs     10 edited cells · date order DMY
+Saved       receipt

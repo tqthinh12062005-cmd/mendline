@@ -1,0 +1,1120 @@
+{
+  "schema": "mendline.challenge/1",
+  "data": "synthetic",
+  "fixtureHash": "d0f5cb40090abeec4f134ae3591db9a6519e3b9a1a39e4d436f5835101c5aa2a",
+  "modelHash": "cfd24323aa4d8af8f2791c4cc8bb31a5fa72a654b69c2141a5703ae202740bf9",
+  "feeds": 24,
+  "rows": 288,
+  "eligibleRows": 240,
+  "mustHoldFeeds": 4,
+  "distinctUnseenHeaders": 71,
+  "layoutsWithUnseen": 22,
+  "summary": {
+    "exact": {
+      "correct": 0,
+      "incorrect": 0,
+      "complete": 0,
+      "fullHoldsOnAmbiguous": 4
+    },
+    "dictionary": {
+      "correct": 36,
+      "incorrect": 0,
+      "complete": 3,
+      "fullHoldsOnAmbiguous": 4
+    },
+    "augmented": {
+      "correct": 36,
+      "incorrect": 0,
+      "complete": 3,
+      "fullHoldsOnAmbiguous": 4
+    },
+    "fuzzy": {
+      "correct": 108,
+      "incorrect": 0,
+      "complete": 9,
+      "fullHoldsOnAmbiguous": 4
+    },
+    "mendline": {
+      "correct": 168,
+      "incorrect": 0,
+      "complete": 14,
+      "fullHoldsOnAmbiguous": 4
+    }
+  },
+  "layouts": [
+    {
+      "label": "Webshop",
+      "headers": [
+        "Order ID",
+        "Order Date",
+        "SKU",
+        "Qty",
+        "Unit Price",
+        "Currency",
+        "Ship node"
+      ],
+      "unseen": [
+        "Ship node"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "augmented": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Parts",
+      "headers": [
+        "Item Code",
+        "Quantity",
+        "Unit Price",
+        "Currency",
+        "Order No.",
+        "Order Date ISO",
+        "Internal comment"
+      ],
+      "unseen": [
+        "Order Date ISO",
+        "Internal comment"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Portal",
+      "headers": [
+        "Online Order Number",
+        "Branch",
+        "Order date",
+        "Qty",
+        "SKU",
+        "Currency",
+        "Unit price"
+      ],
+      "unseen": [
+        "Online Order Number",
+        "Branch"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Textiles",
+      "headers": [
+        "Location",
+        "Order Date",
+        "Order ID",
+        "Vendor SKU",
+        "Currency",
+        "Unit price",
+        "Quantity"
+      ],
+      "unseen": [
+        "Location",
+        "Vendor SKU"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "Bodega",
+      "headers": [
+        "Unit Price",
+        "Currency",
+        "Line total",
+        "SKU",
+        "Order Qty",
+        "Order date",
+        "Order ID"
+      ],
+      "unseen": [],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "augmented": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Audio",
+      "headers": [
+        "Order ID",
+        "Order date",
+        "Quantity",
+        "SKU",
+        "Unit price USD",
+        "Currency",
+        "Memo"
+      ],
+      "unseen": [
+        "Unit price USD",
+        "Memo"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Gifts",
+      "headers": [
+        "Quantity",
+        "Order ID",
+        "Order date",
+        "Unit price",
+        "SKU",
+        "Currency ISO Code",
+        "Warehouse"
+      ],
+      "unseen": [],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "augmented": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Coldroom",
+      "headers": [
+        "Bin",
+        "Sales Order No",
+        "SKU No",
+        "Qty Ordered",
+        "Unit Price",
+        "Currency",
+        "Order Date"
+      ],
+      "unseen": [
+        "Bin",
+        "Sales Order No",
+        "SKU No"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Market",
+      "headers": [
+        "channelOrderId",
+        "orderCreatedDate",
+        "itemSku",
+        "qty",
+        "unitPrice",
+        "currencyCode",
+        "shipByDate"
+      ],
+      "unseen": [
+        "channelOrderId",
+        "orderCreatedDate",
+        "shipByDate"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Nightly",
+      "headers": [
+        "ordered_at_utc",
+        "quantity_ordered",
+        "product_sku",
+        "order_id_ext",
+        "unit_price",
+        "currency",
+        "store"
+      ],
+      "unseen": [
+        "ordered_at_utc",
+        "order_id_ext",
+        "store"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Supplier",
+      "headers": [
+        "PO reference",
+        "Product code",
+        "Ordered units",
+        "Notes",
+        "PO date",
+        "Price per unit",
+        "ISO currency"
+      ],
+      "unseen": [
+        "PO reference",
+        "PO date"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "EDI",
+      "headers": [
+        "Cust PO #",
+        "Document dt",
+        "Site",
+        "Part #",
+        "Ord QTY",
+        "Unit Pr.",
+        "Curr."
+      ],
+      "unseen": [
+        "Cust PO #",
+        "Document dt",
+        "Site",
+        "Ord QTY",
+        "Unit Pr."
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Print",
+      "headers": [
+        "Article number",
+        "Date placed",
+        "Web order ref",
+        "Tender currency",
+        "Sale price per item",
+        "Count",
+        "Extended value"
+      ],
+      "unseen": [
+        "Web order ref",
+        "Tender currency",
+        "Sale price per item",
+        "Extended value"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "Hardware",
+      "headers": [
+        "Net line amount",
+        "Sales document",
+        "Material",
+        "Document date",
+        "Sales quantity",
+        "Price per piece",
+        "Document currency"
+      ],
+      "unseen": [
+        "Net line amount",
+        "Sales document",
+        "Material",
+        "Document date",
+        "Sales quantity",
+        "Document currency"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "Warehouse",
+      "headers": [
+        "Orig Doc",
+        "Load date",
+        "Entered",
+        "Article",
+        "Eaches",
+        "EA rate",
+        "Foreign ccy",
+        "Depot"
+      ],
+      "unseen": [
+        "Orig Doc",
+        "Load date",
+        "Entered",
+        "Eaches",
+        "EA rate",
+        "Foreign ccy",
+        "Depot"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "VN shop",
+      "headers": [
+        "Ngày tạo đơn",
+        "Số đơn hàng",
+        "Mã sản phẩm",
+        "SL đặt",
+        "Đơn giá",
+        "Loại tiền",
+        "Ghi chú"
+      ],
+      "unseen": [
+        "Ngày tạo đơn",
+        "SL đặt",
+        "Ghi chú"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "ES shop",
+      "headers": [
+        "Nº de pedido",
+        "Código de artículo",
+        "Unidades",
+        "Precio por unidad",
+        "Fecha de compra",
+        "Divisa"
+      ],
+      "unseen": [
+        "Nº de pedido",
+        "Código de artículo",
+        "Unidades",
+        "Precio por unidad",
+        "Fecha de compra",
+        "Divisa"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "DE shop",
+      "headers": [
+        "Währung",
+        "Auftragsnummer",
+        "Auftragsdatum",
+        "Artikel-Nr.",
+        "Bestellmenge",
+        "Preis je Stück"
+      ],
+      "unseen": [
+        "Auftragsnummer",
+        "Auftragsdatum",
+        "Bestellmenge",
+        "Preis je Stück"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "FR shop",
+      "headers": [
+        "Réf commande",
+        "Date de commande",
+        "Quantité",
+        "Réf produit",
+        "Prix unitaire",
+        "Devise"
+      ],
+      "unseen": [
+        "Réf commande",
+        "Date de commande"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        },
+        "mendline": {
+          "correct": 12,
+          "incorrect": 0,
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "label": "PL shop",
+      "headers": [
+        "Kod towaru",
+        "Ilość",
+        "Numer zamówienia",
+        "Data zakupu",
+        "Waluta",
+        "Cena jednostkowa"
+      ],
+      "unseen": [
+        "Kod towaru",
+        "Ilość",
+        "Numer zamówienia",
+        "Data zakupu",
+        "Waluta",
+        "Cena jednostkowa"
+      ],
+      "mustHold": false,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "Two prices",
+      "headers": [
+        "Order ID",
+        "Order date",
+        "SKU",
+        "Quantity",
+        "Unit price A",
+        "Unit price B",
+        "Currency"
+      ],
+      "unseen": [
+        "Unit price A",
+        "Unit price B"
+      ],
+      "mustHold": true,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "Two counts",
+      "headers": [
+        "Order date",
+        "Order ID",
+        "SKU",
+        "Qty East",
+        "Qty West",
+        "Unit price",
+        "Currency"
+      ],
+      "unseen": [
+        "Qty East",
+        "Qty West"
+      ],
+      "mustHold": true,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "Two SKUs",
+      "headers": [
+        "SKU A",
+        "Order ID",
+        "Order date",
+        "SKU B",
+        "Quantity",
+        "Unit price",
+        "Currency"
+      ],
+      "unseen": [
+        "SKU A",
+        "SKU B"
+      ],
+      "mustHold": true,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    },
+    {
+      "label": "Two dates",
+      "headers": [
+        "Order ID",
+        "Order date 1",
+        "SKU",
+        "Quantity",
+        "Unit price",
+        "Currency",
+        "Order date 2"
+      ],
+      "unseen": [
+        "Order date 1",
+        "Order date 2"
+      ],
+      "mustHold": true,
+      "results": {
+        "exact": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "dictionary": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "augmented": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "fuzzy": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "unmapped"
+        },
+        "mendline": {
+          "correct": 0,
+          "incorrect": 0,
+          "status": "blocked"
+        }
+      }
+    }
+  ]
+}

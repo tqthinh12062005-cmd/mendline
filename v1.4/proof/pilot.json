@@ -1,0 +1,24 @@
+{
+  "schema": "mendline.pilot/1",
+  "mode": "shadow",
+  "dateOrder": "hold",
+  "status": "stop",
+  "input": 5,
+  "blockedRows": 0,
+  "held": 1,
+  "duplicates": 1,
+  "proposed": 3,
+  "approved": 4,
+  "exactMatches": 2,
+  "incorrectReleases": 1,
+  "changed": 1,
+  "unexpected": 0,
+  "missingKeys": 1,
+  "missedEligible": 2,
+  "differentFields": {
+    "ordered_at": 0,
+    "quantity": 0,
+    "unit_price": 1,
+    "currency": 0
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Mendline · Order repair</title>
+  <meta name="description" content="Repair supplier order CSVs on your device. Inspect every field match, trace every edit and hold conflicting rows out of your export.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="samples.js"></script>
+  <script defer src="mapper.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="evaluation.js"></script>
+  <script defer src="runner.js"></script>
+  <script defer src="view.js"></script>
+  <script defer src="prices.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <button class="brand" data-act="home"><img alt="" src="mark.svg" width="35" height="35">Mendline</button>
+    <nav aria-label="Workspace">
+      <button data-act="home" class="selected">Workspace</button>
+      <button data-act="bench">Benchmarks</button>
+      <button data-act="video">Walkthrough</button>
+      <button data-act="history">Run history</button>
+      <button data-act="guide">How it works</button>
+    </nav>
+    <div class="push"></div>
+    <button class="local" data-act="privacy"><span data-icon="shield"></span>On-device only</button>
+    <button data-act="code" class="outline small"><span data-icon="code"></span>Source</button>
+  </div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div><h1>Order repair</h1><p>Map and validate supplier CSVs before staging.</p></div>
+      <div class="actions">
+        <a class="button outline" href="release.html">Check approved lines</a><button class="link" id="caseLink" data-act="sample" data-index="2" hidden><span data-icon="route"></span>Try competing prices</button>
+        <button class="outline" data-act="import"><span data-icon="upload"></span>Import CSV</button>
+        <button class="primary" id="export" data-act="export" disabled><span data-icon="download"></span>Export results</button>
+      </div>
+    </div>
+    <aside id="banner" hidden role="alert"></aside>
+    <section class="flow" id="flow" aria-label="Row routing"></section>
+    <div id="subtotal"></div>
+    <section class="grid" id="results" aria-label="Repair details"></section>
+    <footer><span>Mendline · v1.4</span><a href="inspect.html" target="_blank" rel="noopener">Technical overview</a><button class="compact" data-act="history">Run history</button><button data-act="contract">Data contract</button><button data-act="guide">Technical guide</button></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" accept=".csv,.tsv,.txt,text/csv" id="upload" hidden>
+  <noscript>Enable JavaScript to run the local repair engine.</noscript>
+</body>
+</html>

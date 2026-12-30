@@ -1,0 +1,108 @@
+{
+  "schema": "mendline.external/1",
+  "license": "CC BY 4.0",
+  "totalHistoricalLines": 105,
+  "scope": "Adapted public rows. No independent order approvals, measured savings or customer trial.",
+  "sha256LF": {
+    "uk": "c79893435ead3bd68c7f2c56af5249982b9820a0dc7db9bb1e35adf146609ca1",
+    "iowa": "ae0a9f1a75bbe4deabcc6d96cf83cb396580dc44e256a60f5c3832d354915ae9"
+  },
+  "uk": {
+    "source": "https://doi.org/10.24432/C5CG6D",
+    "task": "Unassisted mapping on a reordered and normalized historical layout",
+    "invoiceCount": 8,
+    "lines": 96,
+    "preserved": 96,
+    "invoicePence": {
+      "489434": 50530,
+      "489435": 14580,
+      "489436": 63033,
+      "489437": 31075,
+      "489438": 228624,
+      "489439": 42630,
+      "489440": 5040,
+      "489441": 34434
+    },
+    "totalGBP": "4699.46"
+  },
+  "iowa": {
+    "catalog": [
+      "https://data.iowa.gov/catalog/dataset/1249",
+      "https://data.iowa.gov/catalog/dataset/1250",
+      "https://data.iowa.gov/catalog/dataset/1251",
+      "https://data.iowa.gov/catalog/dataset/1252",
+      "https://data.iowa.gov/catalog/dataset/1254"
+    ],
+    "task": "One published line amount vs two per-bottle prices, adapted headings",
+    "lines": 9,
+    "heldWithoutTotal": 9,
+    "retailMatches": 6,
+    "heldNeither": 3,
+    "invariantUnderPriceSwap": true,
+    "cases": [
+      {
+        "line": "S08102400013",
+        "saleUSD": "119.04",
+        "costProjectionUSD": "79.44",
+        "retailProjectionUSD": "119.04",
+        "outcome": "retail matches"
+      },
+      {
+        "line": "INV-04183000098",
+        "saleUSD": "125.28",
+        "costProjectionUSD": "6.96",
+        "retailProjectionUSD": "10.44",
+        "outcome": "held, neither matches"
+      },
+      {
+        "line": "S04167100031",
+        "saleUSD": "60.60",
+        "costProjectionUSD": "40.44",
+        "retailProjectionUSD": "60.60",
+        "outcome": "retail matches"
+      },
+      {
+        "line": "S11597500006",
+        "saleUSD": "81.60",
+        "costProjectionUSD": "54.24",
+        "retailProjectionUSD": "81.60",
+        "outcome": "retail matches"
+      },
+      {
+        "line": "INV-02904200001",
+        "saleUSD": "94.20",
+        "costProjectionUSD": "5.23",
+        "retailProjectionUSD": "7.85",
+        "outcome": "held, neither matches"
+      },
+      {
+        "line": "INV-02566000014",
+        "saleUSD": "119.88",
+        "costProjectionUSD": "14.00",
+        "retailProjectionUSD": "21.00",
+        "outcome": "held, neither matches"
+      },
+      {
+        "line": "S11087500015",
+        "saleUSD": "62.55",
+        "costProjectionUSD": "41.70",
+        "retailProjectionUSD": "62.55",
+        "outcome": "retail matches"
+      },
+      {
+        "line": "S22496800024",
+        "saleUSD": "37.14",
+        "costProjectionUSD": "24.75",
+        "retailProjectionUSD": "37.14",
+        "outcome": "retail matches"
+      },
+      {
+        "line": "S28743300016",
+        "saleUSD": "17.82",
+        "costProjectionUSD": "11.88",
+        "retailProjectionUSD": "17.82",
+        "outcome": "retail matches"
+      }
+    ]
+  }
+}

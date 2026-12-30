@@ -1,0 +1,111 @@
+1
+00:00:00,000 --> 00:00:04,000
+Two wrong prices. The subtotal still matches.
+
+2
+00:00:04,000 --> 00:00:10,000
+Six cents too high on one order. Six cents too low on another.
+
+3
+00:00:10,000 --> 00:00:17,000
+The optional guard checks each line against a separate approved file.
+
+4
+00:00:17,000 --> 00:00:24,000
+We fix the supplier file and rerun. All ten lines match, so the guard writes the CSV.
+
+5
+00:00:24,000 --> 00:00:28,000
+Next, see how the agent chooses a price column.
+
+6
+00:00:28,000 --> 00:00:31,900
+A supplier changes their export. Now a price can mean two
+
+7
+00:00:31,900 --> 00:00:36,000
+different things, and one bad import can duplicate orders.
+
+8
+00:00:36,000 --> 00:00:40,500
+Mendline runs on your device. Here are one hundred and twenty synthetic
+
+9
+00:00:40,500 --> 00:00:45,000
+order lines, with European prices, new column names, and repeated keys.
+
+10
+00:00:45,000 --> 00:00:50,700
+A trained classifier scores each column. A planner finds the strongest one-to-one match,
+
+11
+00:00:50,700 --> 00:00:55,000
+then tries removing each choice to see how much the plan changes.
+
+12
+00:00:55,000 --> 00:00:59,600
+Watch the injected failure. The mapper retries once. Dates and prices
+
+13
+00:00:59,600 --> 00:01:04,000
+are normalized, and a separate verifier checks every source row.
+
+14
+00:01:04,000 --> 00:01:09,400
+One hundred and thirteen rows are ready. Two are duplicates. Five are held,
+
+15
+00:01:09,400 --> 00:01:14,000
+including both sides of a quantity conflict. Nothing disappears.
+
+16
+00:01:14,000 --> 00:01:18,400
+Now look at this second supplier. Two columns look like unit prices.
+
+17
+00:01:18,400 --> 00:01:23,000
+Even with high individual scores, the planner blocks the entire export.
+
+18
+00:01:23,000 --> 00:01:28,500
+Once the supplier confirms column five, we pin it and run again.
+
+19
+00:01:28,500 --> 00:01:33,000
+Ten rows pass. The audit file records the decision.
+
+20
+00:01:33,000 --> 00:01:38,400
+The same engine runs in a browser or a batch job. Strict mode
+
+21
+00:01:38,400 --> 00:01:44,000
+withholds the entire clean file if even one line needs review.
+
+22
+00:01:44,000 --> 00:01:51,000
+The label says “per 100”. Mendline holds the file for a confirmed unit price.
+
+23
+00:01:51,000 --> 00:01:58,000
+Two cartons could mean many items. No automatic conversion is safe here.
+
+24
+00:01:58,000 --> 00:02:06,000
+Both files pass individually. One order line disagrees across files.
+
+25
+00:02:06,000 --> 00:02:13,000
+Try a different file with distinct orders. All four lines now pass.
+
+26
+00:02:13,000 --> 00:02:23,000
+Six retail totals match. Three lines need review. These are historical examples.
+
+27
+00:02:23,000 --> 00:02:32,000
+The read-only trial catches a wrong price. No orders are sent.
+
+28
+00:02:32,000 --> 00:02:40,000
+Open the release check and try both versions of the order yourself.

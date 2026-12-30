@@ -1,0 +1,15 @@
+{
+  "source": "https://doi.org/10.24432/C5BW33",
+  "license": "CC BY 4.0",
+  "mode": "schema mapping on adapted historical rows",
+  "released": 26,
+  "held": 0,
+  "invoicePence": {
+    "536365": 13912,
+    "536366": 2220,
+    "536367": 27873,
+    "536368": 7005,
+    "536369": 1785
+  },
+  "totalPence": 52795
+}

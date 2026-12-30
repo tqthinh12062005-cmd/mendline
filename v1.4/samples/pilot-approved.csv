@@ -1,0 +1,5 @@
+order_id,ordered_at,sku,quantity,unit_price,currency
+PX-101,2026-12-20,A-101,3,15.00,USD
+PX-102,2026-12-20,B-102,1,6.90,USD
+PX-103,2026-04-03,C-103,4,5.00,USD
+PX-104,2026-12-22,D-104,2,11.30,USD

@@ -1,0 +1,20 @@
+Mendline    10 records · SHA-256 7ea113dcf2bef191…
+Model       Mendline / Schema-7 v1
+
+  OK      Intake         parse.csv                    0.89 ms
+  OK      Mapper         model.infer                 20.04 ms
+  BLOCKED Mapper         plan.assign                  5.13 ms
+  OK      Reconciler     price.compare               10.62 ms
+  OK      Reconciler     subtotal.match               0.20 ms
+  OK      Mapper         plan.recheck                 0.79 ms
+  OK      Repair         date.evidence                0.15 ms
+  OK      Repair         rows.normalize               0.11 ms
+  OK      Repair         keys.reconcile               0.05 ms
+  OK      Verifier       release.verify               4.34 ms
+
+Projection  Column 5 · USD 773.50
+Projection  Column 6 · USD 975.00
+Matched     USD 773.50 · Column 5
+Verified    10 in = 10 clean + 0 held + 0 duplicates
+Repairs     0 edited cells · date order hold
+Saved       confirmed

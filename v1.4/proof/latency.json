@@ -1,0 +1,93 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "workload": "Single process, one batch at a time, CSV string to verified result. First two runs per size excluded. No file IO, rendering or UI worker transfer.",
+  "cases": [
+    {
+      "rows": 120,
+      "bytes": 4992,
+      "edits": 480,
+      "elapsedMs": [
+        9.011,
+        6.151,
+        5.704,
+        7.283,
+        7.146,
+        5.157,
+        5.954,
+        5.99,
+        4.071,
+        4.739,
+        4.262
+      ],
+      "minMs": 4.071,
+      "medianMs": 5.954,
+      "maxMs": 9.011
+    },
+    {
+      "rows": 1000,
+      "bytes": 42832,
+      "edits": 4000,
+      "elapsedMs": [
+        70.332,
+        21.067,
+        24.059,
+        20.504,
+        22.709,
+        35.773,
+        75.553,
+        58.318,
+        16.722,
+        21.477,
+        19.625
+      ],
+      "minMs": 16.722,
+      "medianMs": 22.709,
+      "maxMs": 75.553
+    },
+    {
+      "rows": 5000,
+      "bytes": 222832,
+      "edits": 20000,
+      "elapsedMs": [
+        174.902,
+        173.235,
+        128.595,
+        149.842,
+        288.96,
+        225.358,
+        89.242,
+        94.249,
+        104.966,
+        88.798,
+        102.395
+      ],
+      "minMs": 88.798,
+      "medianMs": 128.595,
+      "maxMs": 288.96
+    },
+    {
+      "rows": 25000,
+      "bytes": 1152832,
+      "edits": 100000,
+      "elapsedMs": [
+        611.872,
+        769.678,
+        818.72,
+        578.668,
+        459.376,
+        529.112,
+        521.362,
+        558.055,
+        515.708,
+        556.312,
+        503.147
+      ],
+      "minMs": 459.376,
+      "medianMs": 556.312,
+      "maxMs": 818.72
+    }
+  ]
+}
