@@ -1,3 +1,32 @@
+# Mendline 1.3 · Two wrong prices, one exact subtotal
+
+[**Run the live release check**](https://mendline-orders.pairedravioli32.chatgpt.site/release.html) · [**Get the complete v1.3 source ZIP**](https://mendline-orders.pairedravioli32.chatgpt.site/Mendline-Source.zip) · [**Watch the 2:32 demo**](https://mendline-orders.pairedravioli32.chatgpt.site/inspect.html#video) · [Inspect results](https://mendline-orders.pairedravioli32.chatgpt.site/inspect.html#proof)
+
+Two errors of +6 and −6 cents leave USD 773.50 unchanged. Select **Corrected order** after the first check. An independently approved line file changes the outcome from a blocked batch with 8/10 matches to 10/10 and a downloadable CSV.
+
+**Which files to use.** The linked ZIP contains the complete December v1.3 application, CLI, trainer, 171 tests, evidence and video in their runnable directory structure. Use it for the current implementation. This repository's older flat files and GitHub's automatically generated archives retain the original prototype.
+
+ZIP SHA-256: `c2cdbb3cb91c1cef5acc197de11f5fa3ab6ade74638ed58a65139065a9387ccf`
+
+After extraction, open `dist/release.html` offline or run these checks from the extracted directory with Node.js 24. The first command should stop with exit code 3. The second should pass. The release check is optional and requires a trusted subtotal and independently approved lines.
+
+```sh
+node cli/guard.cjs samples/guard-tampered.csv samples/guard-reference.csv --subtotal "USD 773.50"
+node cli/guard.cjs samples/guard-clean.csv samples/guard-reference.csv --subtotal "USD 773.50"
+node benchmark/retail.cjs
+node benchmark/challenge.cjs
+node benchmark/parallel.cjs
+node --test tests/*.cjs cli/*.test.cjs policies/*.test.cjs mapper/*.test.cjs
+```
+
+The entrant shaped the product direction and coordinated deployment and demonstration. OpenAI Codex contributed to the concept and generated the software, synthetic fixtures, training pipeline, tests, documentation, demonstration and submission materials. Narration by OpenAI Sound. See CREDITS.md inside the release for tools, fonts and licensing.
+
+Historical evaluation only: 26 lines from D. Chen (2015), [Online Retail, UCI](https://doi.org/10.24432/C5BW33), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted by selecting five invoices, removing identifying and descriptive fields, reordering fields, normalizing dates and prices, and adding GBP. All other test feeds are synthetic. No ERP writes, customer deployments or measured savings are claimed.
+
+---
+
+## Original v1.0 reference (historical)
+
 # Mendline
 
 [**Try the working app**](https://mendline-orders.pairedravioli32.chatgpt.site/) · [**Watch the 76-second demo**](https://youtu.be/UoWja2XZfSM) · [**Run the benchmark**](https://mendline-orders.pairedravioli32.chatgpt.site/#benchmark) · [**Inspect the model**](MODEL.md)
